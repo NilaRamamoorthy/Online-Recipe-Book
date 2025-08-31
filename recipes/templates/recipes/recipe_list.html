@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}All Recipes{% endblock %}
+
+{% block content %}
+<h1>All Recipes</h1>
+<div class="row">
+    {% for recipe in object_list %}
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <img src="{{ recipe.image.url }}" style=" height: 250px; object-fit: cover;" class="card-img-top" alt="{{ recipe.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ recipe.title }}</h5>
+                    <p class="card-text">{{ recipe.ingredients|truncatewords:15 }}</p>
+                    <a href="{% url 'recipes:recipe_detail' recipe.pk %}" class="btn btn-primary">View</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
